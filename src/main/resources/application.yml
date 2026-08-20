@@ -1,0 +1,33 @@
+spring:
+    application:
+        name: Bai3_IT213_SS07
+
+    ai:
+        openai:
+            api-key: ${OPEN_ROUTER_API_KEY}
+            base-url: ${OPEN_ROUTER_BASED_URL}
+            chat:
+                model: ${OPEN_ROUTER_MODEL}
+                temperature: 0.3
+            embedding:
+                model: text-embedding-3-small
+
+        vectorstore:
+            pgvector:
+                initialize-schema: true
+                dimensions: 1536
+                index-type: hnsw
+                distance-type: cosine_distance
+
+    datasource:
+        driver-class-name: org.postgresql.Driver
+        url: jdbc:postgresql://aws-0-ap-northeast-2.pooler.supabase.com:6543/postgres
+        username: postgres.sxloflwmlqyvvitnexig
+        password: Rikkeiedu123@
+
+    jpa:
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                dialect: org.hibernate.dialect.PostgreSQLDialect
